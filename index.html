@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f7">
-  <meta name="description" content="StartBuild is a Singapore software consultancy for legacy modernisation, internal tools, workflow automation and technical support. View services and indicative SGD prices.">
+  <meta name="description" content="StartBuild is a Singapore software consultancy for legacy modernisation, internal tools, workflow automation and technical support.">
   <title>StartBuild — Software consultancy, Singapore</title>
   <style>
     :root{--paper:#faf9f7;--ink:#1d1b18;--muted:#5e5a54;--signal:#b5361c;--line:#dcd8d0;--wash:#f1eee8;--white:#fff;--width:1200px;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Liberation Serif",serif}
@@ -56,10 +56,9 @@
     .section-top h2{margin-top:13px}
     .section-aside{max-width:224px;color:var(--muted);font-size:13px;padding-top:37px}
     .cell{display:contents}
-    .service-labels,.service{display:grid;grid-template-columns:32px minmax(0,1.2fr) minmax(0,1fr) 180px;column-gap:32px}
+    .service-labels,.service{display:grid;grid-template-columns:32px minmax(0,.8fr) minmax(0,1.2fr);column-gap:32px}
     .service-labels{padding:0 0 14px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
     .service-labels .scope{grid-column:2}
-    .service-labels .range{text-align:right}
     .service{padding:32px 0 35px;border-bottom:1px solid var(--line)}
     .service-number{font-size:12px;color:var(--muted);padding-top:5px;font-variant-numeric:tabular-nums}
     .service h3{max-width:370px;line-height:1.25}
@@ -68,9 +67,6 @@
     .service li+li{margin-top:6px}
     .service li{position:relative}
     .service li::before{content:"";position:absolute;left:-15px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--muted)}
-    .service-price{text-align:right;padding-top:1px}
-    .service-price strong{display:block;font-size:23px;font-weight:500;line-height:1.3;letter-spacing:-.01em;white-space:nowrap}
-    .service-price span{display:block;color:var(--muted);font-size:12px;margin-top:6px}
     .not-offered{padding:28px 0 0;display:grid;grid-template-columns:220px 1fr;gap:36px}
     .not-offered h3{font-family:inherit;font-size:14px;line-height:1.7;font-weight:600;letter-spacing:0}
     .not-offered p{font-size:14px;line-height:1.8;color:var(--muted);max-width:770px}
@@ -81,10 +77,6 @@
     .step-number{display:block;color:var(--muted);font-size:12px;letter-spacing:.06em;margin-bottom:24px;font-variant-numeric:tabular-nums}
     .step h3{font-size:21px;line-height:1.3}
     .step p{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.8}
-    .pricing{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--wash);padding:32px}
-    .pricing-inner{display:grid;grid-template-columns:192px 1fr;gap:32px;align-items:start}
-    .pricing h2{font-family:inherit;font-size:14px;line-height:1.8;font-weight:600;letter-spacing:0}
-    .pricing p{font-size:15px;line-height:1.8;max-width:810px;color:var(--muted)}
     .contact{padding:96px 0 104px;display:grid;grid-template-columns:1fr 1.45fr;gap:96px}
     .contact h2{font-size:clamp(36px,3.5vw,50px);margin-top:14px}
     .contact-intro{font-size:17px;line-height:1.8;color:var(--muted);margin-top:24px;max-width:330px}
@@ -128,11 +120,10 @@
       .wrap{width:calc(100% - 64px)}
       .header-nav{gap:23px}.header-nav .button{margin-left:0}
       .hero-bottom{align-items:flex-start;flex-direction:column;gap:25px}.hero{padding:64px 0 64px}
-      .service-labels,.service{grid-template-columns:24px minmax(0,1.2fr) minmax(0,1fr) 153px;column-gap:20px}
-      .service h3{font-size:22px}.service-price strong{font-size:21px}
+      .service-labels,.service{grid-template-columns:24px minmax(0,.8fr) minmax(0,1.2fr);column-gap:20px}
+      .service h3{font-size:22px}
       .not-offered{grid-template-columns:180px 1fr;gap:24px}
       .steps{gap:24px}.step h3{font-size:19px}.contact{gap:48px;grid-template-columns:1fr 1.6fr}
-      .pricing{padding:28px}.pricing-inner{grid-template-columns:156px 1fr;gap:24px}
       .contact-intro{font-size:16px}.email-link{font-size:19px}.footer-nav{gap:20px}
     }
     @media(max-width:800px){
@@ -143,13 +134,13 @@
       .header-nav>a:not(.button){min-height:48px}.header-nav .button{align-self:flex-start;margin-top:12px}
       .hero{padding-top:52px}.hero h1{max-width:670px;font-size:58px}
       .hero-copy{font-size:17px;max-width:570px}
-      .service-labels{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.service{grid-template-columns:24px minmax(0,1fr) 174px;row-gap:20px}
+      .service-labels{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.service{grid-template-columns:24px minmax(0,1fr);row-gap:20px}
       .services .section-top{margin-bottom:30px}.service:first-of-type{border-top:1px solid var(--line)}
-      .service ul{grid-column:2;grid-row:2}.service-price{grid-column:3;grid-row:1}.service-price strong{font-size:23px}
+      .service ul{grid-column:2;grid-row:2}
       .service h3{font-size:24px}.service-description{max-width:470px}
       .not-offered{grid-template-columns:1fr;gap:8px}
       .steps{grid-template-columns:1fr 1fr;row-gap:36px}.step h3{min-height:0;font-size:22px}.step-number{margin-bottom:18px}
-      .process{padding-top:76px;padding-bottom:56px}.pricing-inner{grid-template-columns:1fr;gap:10px}
+      .process{padding-top:76px;padding-bottom:56px}
       .contact{grid-template-columns:1fr;gap:40px;padding:72px 0}
       .contact-intro{max-width:500px}.contact-details{margin-top:22px}.location{margin-top:12px}
       .footer-top{align-items:flex-start;flex-direction:column;gap:10px}.footer-nav{gap:28px}
@@ -165,12 +156,9 @@
       .section-top h2{margin-top:12px}.section-aside{padding:0;max-width:none;font-size:12px}
       .service{grid-template-columns:22px minmax(0,1fr);column-gap:14px;row-gap:18px;padding:27px 0 30px}
       .service h3{font-size:23px}.service-description{margin-top:11px}.service ul{grid-column:2;grid-row:2}
-      .service-price{grid-column:2;grid-row:3;text-align:left;padding:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-      .service-price strong{font-size:23px}.service-price span{margin:0;font-size:12px}
       .not-offered{padding-top:24px}.not-offered p{font-size:13px}
       .process{padding-top:64px;padding-bottom:44px}.steps{grid-template-columns:1fr;gap:25px}
       .step{display:grid;grid-template-columns:22px 1fr;column-gap:14px;padding-top:22px}.step-number{margin:4px 0 0;grid-row:1/3}.step h3{font-size:22px}.step p{grid-column:2;margin-top:10px}
-      .pricing{padding:24px 20px}.pricing p{font-size:14px}
       .contact{padding:60px 0 64px;gap:30px}.contact h2{font-size:40px}.contact-intro{margin-top:18px}
       .fields{grid-template-columns:1fr;gap:21px}.field.full{grid-column:auto}.form-note{margin-bottom:23px}
       .form-bottom{align-items:flex-start;flex-direction:column;gap:15px}.form-bottom .button{width:100%;justify-content:space-between}
@@ -187,7 +175,7 @@
       <a class="wordmark" href="#main" aria-label="StartBuild home">StartBuild</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="menu-label">Menu</span><span class="menu-lines" aria-hidden="true"></span></button>
       <nav id="main-nav" class="header-nav" aria-label="Main navigation">
-        <a href="#services">Services</a><a href="#how-it-works">How it works</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a>
+        <a href="#services">Services</a><a href="#how-it-works">How it works</a><a href="#contact">Contact</a>
         <a class="button" href="#contact">Start a project <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></a>
       </nav>
     </div>
@@ -207,45 +195,39 @@
     <section class="services wrap" id="services" aria-labelledby="services-title">
       <div class="section-top">
         <div><p class="eyebrow">What we do</p><h2 id="services-title">Six services. Nothing generic.</h2></div>
-        <p class="section-aside">Indicative ranges in SGD.<br>Final pricing follows scoping.</p>
+        <p class="section-aside">Pricing follows a short scoping call.</p>
       </div>
-      <div role="table" aria-label="Services and indicative prices">
-      <div class="service-labels" role="row"><span class="scope" role="columnheader">Service</span><span role="columnheader">What you get</span><span class="range" role="columnheader">Indicative price · SGD</span></div>
+      <div role="table" aria-label="Services">
+      <div class="service-labels" role="row"><span class="scope" role="columnheader">Service</span><span role="columnheader">What you get</span></div>
       <article class="service" role="row" aria-labelledby="service-1">
         <span class="service-number" aria-hidden="true">01</span>
         <div role="cell"><h3 id="service-1">Legacy application modernisation</h3><p class="service-description">Update the systems you depend on so they are easier to run, maintain and change.</p></div>
         <div class="cell" role="cell"><ul><li>Review of the current application</li><li>A scoped upgrade or migration plan</li><li>Testing and deployment handover</li></ul></div>
-        <p class="service-price" role="cell"><strong>S$20–80k</strong><span>per project</span></p>
       </article>
       <article class="service" role="row" aria-labelledby="service-2">
         <span class="service-number" aria-hidden="true">02</span>
         <div role="cell"><h3 id="service-2">Custom CRM and internal tools</h3><p class="service-description">Give your team software built around how they manage customers and daily work.</p></div>
         <div class="cell" role="cell"><ul><li>Customer and operational records</li><li>Team workflows and access controls</li><li>Connections to existing systems</li></ul></div>
-        <p class="service-price" role="cell"><strong>S$10–40k</strong><span>per project</span></p>
       </article>
       <article class="service" role="row" aria-labelledby="service-3">
         <span class="service-number" aria-hidden="true">03</span>
         <div role="cell"><h3 id="service-3">Business workflow automation</h3><p class="service-description">Connect your systems and reduce repetitive work between people, spreadsheets and applications.</p></div>
         <div class="cell" role="cell"><ul><li>Mapping of the manual workflow</li><li>Automated handoffs and data entry</li><li>Exception handling and clear logs</li></ul></div>
-        <p class="service-price" role="cell"><strong>S$5–20k</strong><span>per project</span></p>
       </article>
       <article class="service" role="row" aria-labelledby="service-4">
         <span class="service-number" aria-hidden="true">04</span>
         <div role="cell"><h3 id="service-4">Enterprise AI integration</h3><p class="service-description">Integrate AI into a defined business workflow with controls over data and outputs.</p></div>
         <div class="cell" role="cell"><ul><li>Use-case and data-access review</li><li>Integration with your existing tools</li><li>Output evaluation and human review</li></ul></div>
-        <p class="service-price" role="cell"><strong>S$10–40k</strong><span>per project</span></p>
       </article>
       <article class="service" role="row" aria-labelledby="service-5">
         <span class="service-number" aria-hidden="true">05</span>
         <div role="cell"><h3 id="service-5">Fractional CTO / technical advisory</h3><p class="service-description">Get ongoing technical guidance when you need experienced input on software decisions.</p></div>
         <div class="cell" role="cell"><ul><li>Architecture and roadmap review</li><li>Build-or-buy and vendor assessment</li><li>Technical priorities and risk review</li></ul></div>
-        <p class="service-price" role="cell"><strong>S$3–8k/month</strong><span>monthly engagement</span></p>
       </article>
       <article class="service" role="row" aria-labelledby="service-6">
         <span class="service-number" aria-hidden="true">06</span>
         <div role="cell"><h3 id="service-6">Software maintenance</h3><p class="service-description">Keep existing software supported as dependencies, requirements and everyday issues change.</p></div>
         <div class="cell" role="cell"><ul><li>Bug investigation and fixes</li><li>Security and dependency updates</li><li>Agreed support and maintenance scope</li></ul></div>
-        <p class="service-price" role="cell"><strong>S$500–3k/month</strong><span>monthly engagement</span></p>
       </article>
       </div>
       <div class="not-offered"><h3>What we don’t do</h3><p>We don’t build generic brochure websites or generic mobile apps as standalone projects. If that is what you need, we’ll say so plainly.</p></div>
@@ -254,12 +236,11 @@
       <div class="section-top"><div><p class="eyebrow">How it works</p><h2 id="process-title">A clear scope. Small releases.</h2></div></div>
       <ol class="steps">
         <li class="step"><span class="step-number" aria-hidden="true">01</span><h3>Intro call</h3><p>Walk us through what you run today, what is slow and where the risks are.</p></li>
-        <li class="step"><span class="step-number" aria-hidden="true">02</span><h3>Scoped proposal</h3><p>Agree a fixed scope, an indicative price and what is not included before work begins.</p></li>
+        <li class="step"><span class="step-number" aria-hidden="true">02</span><h3>Scoped proposal</h3><p>Agree a fixed scope, a fixed price and what is not included before work begins.</p></li>
         <li class="step"><span class="step-number" aria-hidden="true">03</span><h3>Build in small releases</h3><p>See working software early, give feedback and review progress as each part is built.</p></li>
         <li class="step"><span class="step-number" aria-hidden="true">04</span><h3>Handover and maintenance</h3><p>Get documentation and a practical handover, with optional ongoing support.</p></li>
       </ol>
     </section>
-    <section class="pricing wrap" id="pricing" aria-labelledby="pricing-title"><div class="pricing-inner"><h2 id="pricing-title">A note on pricing</h2><p>The prices above are indicative ranges in SGD. Final pricing follows scoping. No hidden fees: the proposal states what is included, what is excluded and what you will pay.</p></div></section>
     <section class="contact wrap" id="contact" aria-labelledby="contact-title">
       <div>
         <p class="eyebrow">Let’s talk</p><h2 id="contact-title">Start a project</h2>
@@ -283,8 +264,8 @@
     </section>
   </main>
   <footer class="site-footer"><div class="wrap">
-    <div class="footer-top"><div class="footer-brand"><a class="wordmark" href="#main">StartBuild</a><span class="footer-location">Singapore</span></div><nav class="footer-nav" aria-label="Footer navigation"><a href="#services">Services</a><a href="#how-it-works">How it works</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav></div>
-    <div class="footer-bottom"><p>Indicative prices in SGD. Final pricing follows scoping.</p><p>© 2026 StartBuild</p></div>
+    <div class="footer-top"><div class="footer-brand"><a class="wordmark" href="#main">StartBuild</a><span class="footer-location">Singapore</span></div><nav class="footer-nav" aria-label="Footer navigation"><a href="#services">Services</a><a href="#how-it-works">How it works</a><a href="#contact">Contact</a></nav></div>
+    <div class="footer-bottom"><p>© 2026 StartBuild</p></div>
   </div></footer>
   <script>
     (() => {
