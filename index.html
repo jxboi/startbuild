@@ -58,19 +58,12 @@
     .section-top h2{margin-top:13px}
     .section-aside{max-width:224px;color:var(--muted);font-size:13px;padding-top:37px}
     .section-note{max-width:560px;margin-top:14px;color:var(--muted);font-size:13px}
-    .services [role="table"]{max-width:900px;margin-inline:auto}
-    .cell{display:contents}
-    .service-labels,.service{display:grid;grid-template-columns:32px minmax(0,1fr) 300px;column-gap:32px}
-    .service-labels{padding:0 0 14px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-    .service-labels .scope{grid-column:2}
-    .service{padding:24px 0;border-bottom:1px solid var(--line)}
-    .service-number{font-size:14px;color:var(--signal);padding-top:5px;font-variant-numeric:tabular-nums}
-    .service h3{max-width:370px;line-height:1.25}
-    .service ul{list-style:none;margin:0;padding:2px 0 0 17px;font-size:14px;line-height:1.65;color:var(--muted)}
-    .service li+li{margin-top:6px}
-    .service li{position:relative}
-    .service li::before{content:"";position:absolute;left:-15px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--muted)}
-    .not-offered{max-width:900px;margin-inline:auto;padding:28px 0 0;display:grid;grid-template-columns:1fr;gap:8px}
+    .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+    .service{display:flex;flex-direction:column;gap:14px;padding:30px 30px 32px;border:1px solid var(--line);border-radius:2px}
+    .service-number{font-size:14px;line-height:1.5;color:var(--signal);font-variant-numeric:tabular-nums}
+    .service h3{line-height:1.25}
+    .service p{font-size:14px;line-height:1.7;color:var(--muted)}
+    .not-offered{padding:32px 0 0;display:grid;grid-template-columns:1fr;gap:8px}
     .not-offered h3{font-family:inherit;font-size:14px;line-height:1.7;font-weight:600;letter-spacing:0}
     .not-offered p{font-size:14px;line-height:1.8;color:var(--muted);max-width:770px}
     .process{padding:100px 0 76px;background:var(--cream);box-shadow:0 0 0 100vmax var(--cream);clip-path:inset(0 -100vmax)}
@@ -127,7 +120,7 @@
       .wrap{width:calc(100% - 64px)}
       .header-nav{gap:23px}.header-nav .button{margin-left:0}
       .hero-bottom{align-items:flex-start;flex-direction:column;gap:25px}.hero{padding:64px 0 64px}
-      .service-labels,.service{grid-template-columns:24px minmax(0,1fr) 300px;column-gap:20px}
+      .service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
       .service h3{font-size:22px}
       .steps{gap:24px}.step:not(:last-child)::after{right:-24px}.step h3{font-size:19px}.contact{gap:48px;grid-template-columns:1fr 1.6fr}
       .contact-intro{font-size:16px}.email-link{font-size:19px}.footer-nav{gap:20px}
@@ -155,10 +148,7 @@
       .footer-top{align-items:flex-start;flex-direction:column;gap:10px}.footer-nav{gap:28px}
     }
     @media(max-width:640px){
-      .service-labels{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-      .service:first-of-type{border-top:1px solid var(--line)}
-      .service{grid-template-columns:24px minmax(0,1fr);row-gap:16px}
-      .service ul{grid-column:2;grid-row:2}
+      .service-grid{grid-template-columns:1fr;gap:16px}
     }
     @media(max-width:520px){
       .wrap{width:calc(100% - 40px)}
@@ -169,7 +159,7 @@
       .hero-actions .text-link{font-size:13px;gap:10px}
       .services{padding-top:32px;padding-bottom:52px}.section-top{flex-direction:column;gap:14px;margin-bottom:30px}
       .section-top h2{margin-top:12px}.section-aside{padding:0;max-width:none;font-size:12px}.section-note{font-size:12px}
-      .service{grid-template-columns:22px minmax(0,1fr);column-gap:14px;row-gap:18px;padding:27px 0 30px}
+      .service{gap:12px;padding:24px 22px 26px}
       .service h3{font-size:23px}
       .not-offered{padding-top:24px}.not-offered p{font-size:13px}
       .process{padding-top:64px;padding-bottom:44px}
@@ -214,37 +204,36 @@
         <div><p class="eyebrow">What we do</p><h2 id="services-title">Six services. Nothing generic.</h2><p class="section-note">Not sure which one fits? Start with the intro call and we’ll point you to the right one.</p></div>
         <p class="section-aside">Pricing follows a short scoping call.</p>
       </div>
-      <div role="table" aria-label="Services">
-      <div class="service-labels" role="row"><span class="scope" role="columnheader">Service</span><span role="columnheader">What you get</span></div>
-      <article class="service" role="row" aria-labelledby="service-1">
+      <div class="service-grid">
+      <article class="service" aria-labelledby="service-1">
         <span class="service-number" aria-hidden="true">01</span>
-        <div role="cell"><h3 id="service-1">Legacy application modernisation</h3></div>
-        <div class="cell" role="cell"><ul><li>Review of the current application</li><li>A scoped upgrade or migration plan</li><li>Testing and deployment handover</li></ul></div>
+        <h3 id="service-1">Legacy application modernisation</h3>
+        <p>Review of the current application · A scoped upgrade or migration plan · Testing and deployment handover</p>
       </article>
-      <article class="service" role="row" aria-labelledby="service-2">
+      <article class="service" aria-labelledby="service-2">
         <span class="service-number" aria-hidden="true">02</span>
-        <div role="cell"><h3 id="service-2">Custom CRM and internal tools</h3></div>
-        <div class="cell" role="cell"><ul><li>Customer and operational records</li><li>Team workflows and access controls</li><li>Connections to existing systems</li></ul></div>
+        <h3 id="service-2">Custom CRM and internal tools</h3>
+        <p>Customer and operational records · Team workflows and access controls · Connections to existing systems</p>
       </article>
-      <article class="service" role="row" aria-labelledby="service-3">
+      <article class="service" aria-labelledby="service-3">
         <span class="service-number" aria-hidden="true">03</span>
-        <div role="cell"><h3 id="service-3">Business workflow automation</h3></div>
-        <div class="cell" role="cell"><ul><li>Mapping of the manual workflow</li><li>Automated handoffs and data entry</li><li>Exception handling and clear logs</li></ul></div>
+        <h3 id="service-3">Business workflow automation</h3>
+        <p>Mapping of the manual workflow · Automated handoffs and data entry · Exception handling and clear logs</p>
       </article>
-      <article class="service" role="row" aria-labelledby="service-4">
+      <article class="service" aria-labelledby="service-4">
         <span class="service-number" aria-hidden="true">04</span>
-        <div role="cell"><h3 id="service-4">Enterprise AI integration</h3></div>
-        <div class="cell" role="cell"><ul><li>Use-case and data-access review</li><li>Integration with your existing tools</li><li>Output evaluation and human review</li></ul></div>
+        <h3 id="service-4">Enterprise AI integration</h3>
+        <p>Use-case and data-access review · Integration with your existing tools · Output evaluation and human review</p>
       </article>
-      <article class="service" role="row" aria-labelledby="service-5">
+      <article class="service" aria-labelledby="service-5">
         <span class="service-number" aria-hidden="true">05</span>
-        <div role="cell"><h3 id="service-5">Fractional CTO / technical advisory</h3></div>
-        <div class="cell" role="cell"><ul><li>Architecture and roadmap review</li><li>Build-or-buy and vendor assessment</li><li>Technical priorities and risk review</li></ul></div>
+        <h3 id="service-5">Fractional CTO / technical advisory</h3>
+        <p>Architecture and roadmap review · Build-or-buy and vendor assessment · Technical priorities and risk review</p>
       </article>
-      <article class="service" role="row" aria-labelledby="service-6">
+      <article class="service" aria-labelledby="service-6">
         <span class="service-number" aria-hidden="true">06</span>
-        <div role="cell"><h3 id="service-6">Software maintenance</h3></div>
-        <div class="cell" role="cell"><ul><li>Bug investigation and fixes</li><li>Security and dependency updates</li><li>Agreed support and maintenance scope</li></ul></div>
+        <h3 id="service-6">Software maintenance</h3>
+        <p>Bug investigation and fixes · Security and dependency updates · Agreed support and maintenance scope</p>
       </article>
       </div>
       <div class="not-offered"><h3>What we don’t do</h3><p>We don’t build generic brochure websites or generic mobile apps as standalone projects. If that is what you need, we’ll say so plainly.</p></div>
