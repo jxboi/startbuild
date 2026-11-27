@@ -20,7 +20,7 @@
     input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:1px solid var(--ink);outline-offset:-1px}
     h1,h2,h3,p{margin:0}
     h1,h2,h3{font-family:var(--serif);line-height:1.14;font-weight:400}
-    h1{font-size:clamp(44px,5.25vw,76px);letter-spacing:-.022em;max-width:1030px}
+    h1{font-size:clamp(44px,6.12vw,88px);letter-spacing:-.022em;max-width:1030px}
     h2{font-size:clamp(32px,3.2vw,44px);letter-spacing:-.016em}
     h3{font-size:24px;letter-spacing:-.008em}
     .wrap{width:min(var(--width),calc(100% - 96px));margin-inline:auto}
@@ -48,7 +48,8 @@
     .menu-lines::before,.menu-lines::after{content:"";display:block;height:1px;background:currentColor}
     .hero{padding:76px 0 84px;background:var(--cream);box-shadow:0 0 0 100vmax var(--cream);clip-path:inset(0 -100vmax)}
     .hero .eyebrow::before{content:"";display:block;width:48px;height:3px;margin-bottom:20px;background:var(--signal)}
-    .hero h1{margin-top:26px}
+    .hero h1{margin-top:26px;text-wrap:balance}
+    .hero-accent{text-decoration:underline solid var(--signal) .075em;text-underline-offset:.11em}
     .hero-bottom{margin-top:38px;display:flex;align-items:flex-end;justify-content:space-between;gap:56px}
     .hero-copy{max-width:610px;font-size:18px;line-height:1.7;color:var(--muted)}
     .hero-actions{display:flex;align-items:center;gap:28px;flex:none;padding-bottom:5px}
@@ -63,7 +64,7 @@
     .service-labels{padding:0 0 14px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
     .service-labels .scope{grid-column:2}
     .service{padding:24px 0;border-bottom:1px solid var(--line)}
-    .service-number{font-size:12px;color:var(--muted);padding-top:5px;font-variant-numeric:tabular-nums}
+    .service-number{font-size:14px;color:var(--signal);padding-top:5px;font-variant-numeric:tabular-nums}
     .service h3{max-width:370px;line-height:1.25}
     .service ul{list-style:none;margin:0;padding:2px 0 0 17px;font-size:14px;line-height:1.65;color:var(--muted)}
     .service li+li{margin-top:6px}
@@ -82,7 +83,7 @@
     .step p{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.8}
     .contact{padding:96px 0 104px;display:grid;grid-template-columns:1fr 1.45fr;gap:96px}
     .contact h2{font-size:clamp(36px,3.5vw,50px);margin-top:14px}
-    .intro-card{margin-top:28px;padding:28px 28px 22px;border:1px solid var(--ink);border-radius:2px}
+    .intro-card{margin-top:28px;padding:28px 28px 22px;border:1px solid var(--line);border-radius:2px}
     .contact-intro{font-size:17px;line-height:1.8;color:var(--muted);max-width:330px}
     .contact-details{margin-top:28px}
     .email-link{display:inline-block;min-height:44px;font-size:20px;letter-spacing:-.025em}
@@ -110,15 +111,17 @@
     .confirmation p{font-size:14px;color:var(--muted);margin-top:12px}
     .confirmation .text-link{margin-top:12px}
     [hidden]{display:none!important}
-    .site-footer{border-top:1px solid var(--line);padding:34px 0 28px}
+    .site-footer{padding:34px 0 28px;background:var(--ink);color:var(--cream)}
+    .site-footer a:focus-visible{outline-color:var(--cream)}
+    .site-footer .button[href="#contact"]:hover{background:var(--signal);border-color:var(--cream)}
     .footer-top{display:flex;align-items:center;justify-content:space-between;gap:28px}
     .footer-brand{display:flex;align-items:baseline;gap:20px}
-    .footer-brand .wordmark{font-size:22px}
-    .footer-location{font-size:13px;color:var(--muted)}
+    .footer-brand .wordmark{font-size:22px;color:inherit}
+    .footer-location{font-size:13px}
     .footer-nav{display:flex;gap:28px;flex-wrap:wrap}
-    .footer-nav a{font-size:13px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:var(--muted)}
-    .footer-nav a:hover{text-decoration:underline;color:var(--ink)}
-    .footer-bottom{display:flex;justify-content:space-between;gap:24px;margin-top:19px;color:var(--muted);font-size:12px}
+    .footer-nav a{font-size:13px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+    .footer-nav a:hover{text-decoration:underline}
+    .footer-bottom{display:flex;justify-content:space-between;gap:24px;margin-top:19px;font-size:12px}
     @media(min-width:1600px){.hero{padding-top:92px;padding-bottom:100px}}
     @media(max-width:1050px){
       .wrap{width:calc(100% - 64px)}
@@ -197,7 +200,7 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <p class="eyebrow">Software consultancy — Singapore</p>
-      <h1 id="hero-title">We modernise the software your business runs on.</h1>
+      <h1 id="hero-title">We <span class="hero-accent">modernise</span> the software your business runs on.</h1>
       <div class="hero-bottom">
         <p class="hero-copy">We specialise in modernising legacy systems, building internal tools and automating workflows. We don’t build generic websites.</p>
         <div class="hero-actions">
@@ -278,7 +281,9 @@
     </section>
   </main>
   <footer class="site-footer"><div class="wrap">
-    <div class="footer-top"><div class="footer-brand"><a class="wordmark" href="#main">StartBuild</a><span class="footer-location">Singapore</span></div><nav class="footer-nav" aria-label="Footer navigation"><a href="#services">Services</a><a href="#how-it-works">How it works</a><a href="#contact">Contact</a></nav></div>
+    <div class="footer-top"><div class="footer-brand"><a class="wordmark" href="#main">StartBuild</a><span class="footer-location">Singapore</span></div><nav class="footer-nav" aria-label="Footer navigation"><a href="#services">Services</a><a href="#how-it-works">How it works</a><a href="#contact">Contact</a></nav>
+      <a class="button" href="#contact">Start a project <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></a>
+    </div>
     <div class="footer-bottom"><p>© 2026 StartBuild</p></div>
   </div></footer>
   <script>
