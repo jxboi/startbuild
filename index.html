@@ -31,6 +31,7 @@
     .button[href="#contact"]:hover{background:var(--ink);border-color:var(--ink)}
     .arrow{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
     .text-link{display:inline-flex;align-items:center;gap:16px;min-height:44px;font-size:14px;font-weight:600}
+    .text-link:hover,.email-link:hover{color:var(--muted);text-decoration:underline;text-decoration-thickness:2px}
     .skip{position:fixed;top:10px;left:16px;z-index:20;padding:10px 16px;background:var(--paper);transform:translateY(-180%)}
     .skip:focus{transform:translateY(0)}
     .site-header{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:var(--paper)}
@@ -54,6 +55,7 @@
     .section-top{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;margin-bottom:43px}
     .section-top h2{margin-top:13px}
     .section-aside{max-width:224px;color:var(--muted);font-size:13px;padding-top:37px}
+    .cell{display:contents}
     .service-labels,.service{display:grid;grid-template-columns:32px minmax(0,1.2fr) minmax(0,1fr) 180px;column-gap:32px}
     .service-labels{padding:0 0 14px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
     .service-labels .scope{grid-column:2}
@@ -99,9 +101,10 @@
     input:hover,textarea:hover,select:hover{border-color:var(--ink)}
     textarea{resize:vertical;min-height:138px}
     select{padding-right:8px}
-    input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--ink)}
-    .field-error{font-size:12px;color:var(--ink);margin-top:6px;font-weight:600;line-height:1.6}
-    .field-error:empty{display:none}
+    input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--signal)}
+    .field-error{display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--signal);margin-top:6px;font-weight:600;line-height:1.6}
+    .field-error:empty{margin:0}
+    .field-error:not(:empty)::before{content:"!";content:"!" / "";flex:none;width:15px;height:15px;margin-top:2px;border-radius:50%;background:var(--signal);color:var(--white);font-size:11px;font-weight:700;line-height:15px;text-align:center}
     .form-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:26px}
     .required-note{font-size:12px;color:var(--muted)}
     .confirmation{margin-top:24px;background:var(--wash);border:1px solid var(--line);padding:24px}
@@ -139,7 +142,7 @@
       .header-nav>a:not(.button){min-height:48px}.header-nav .button{align-self:flex-start;margin-top:12px}
       .hero{padding-top:52px}.hero h1{max-width:670px;font-size:58px}
       .hero-copy{font-size:17px;max-width:570px}
-      .service-labels{display:none}.service{grid-template-columns:24px minmax(0,1fr) 174px;row-gap:20px}
+      .service-labels{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.service{grid-template-columns:24px minmax(0,1fr) 174px;row-gap:20px}
       .services .section-top{margin-bottom:30px}.service:first-of-type{border-top:1px solid var(--line)}
       .service ul{grid-column:2;grid-row:2}.service-price{grid-column:3;grid-row:1}.service-price strong{font-size:23px}
       .service h3{font-size:24px}.service-description{max-width:470px}
@@ -205,43 +208,45 @@
         <div><p class="eyebrow">What we do</p><h2 id="services-title">Six services. Nothing generic.</h2></div>
         <p class="section-aside">Indicative ranges in SGD.<br>Final pricing follows scoping.</p>
       </div>
-      <div class="service-labels" aria-hidden="true"><span class="scope">Service</span><span>What you get</span><span class="range">Indicative price · SGD</span></div>
-      <article class="service" aria-labelledby="service-1">
+      <div role="table" aria-label="Services and indicative prices">
+      <div class="service-labels" role="row"><span class="scope" role="columnheader">Service</span><span role="columnheader">What you get</span><span class="range" role="columnheader">Indicative price · SGD</span></div>
+      <article class="service" role="row" aria-labelledby="service-1">
         <span class="service-number" aria-hidden="true">01</span>
-        <div><h3 id="service-1">Legacy application modernisation</h3><p class="service-description">Update the systems you depend on so they are easier to run, maintain and change.</p></div>
-        <ul><li>Review of the current application</li><li>A scoped upgrade or migration plan</li><li>Testing and deployment handover</li></ul>
-        <p class="service-price"><strong>S$20–80k</strong><span>per project</span></p>
+        <div role="cell"><h3 id="service-1">Legacy application modernisation</h3><p class="service-description">Update the systems you depend on so they are easier to run, maintain and change.</p></div>
+        <div class="cell" role="cell"><ul><li>Review of the current application</li><li>A scoped upgrade or migration plan</li><li>Testing and deployment handover</li></ul></div>
+        <p class="service-price" role="cell"><strong>S$20–80k</strong><span>per project</span></p>
       </article>
-      <article class="service" aria-labelledby="service-2">
+      <article class="service" role="row" aria-labelledby="service-2">
         <span class="service-number" aria-hidden="true">02</span>
-        <div><h3 id="service-2">Custom CRM and internal tools</h3><p class="service-description">Give your team software built around how they manage customers and daily work.</p></div>
-        <ul><li>Customer and operational records</li><li>Team workflows and access controls</li><li>Connections to existing systems</li></ul>
-        <p class="service-price"><strong>S$10–40k</strong><span>per project</span></p>
+        <div role="cell"><h3 id="service-2">Custom CRM and internal tools</h3><p class="service-description">Give your team software built around how they manage customers and daily work.</p></div>
+        <div class="cell" role="cell"><ul><li>Customer and operational records</li><li>Team workflows and access controls</li><li>Connections to existing systems</li></ul></div>
+        <p class="service-price" role="cell"><strong>S$10–40k</strong><span>per project</span></p>
       </article>
-      <article class="service" aria-labelledby="service-3">
+      <article class="service" role="row" aria-labelledby="service-3">
         <span class="service-number" aria-hidden="true">03</span>
-        <div><h3 id="service-3">Business workflow automation</h3><p class="service-description">Connect your systems and reduce repetitive work between people, spreadsheets and applications.</p></div>
-        <ul><li>Mapping of the manual workflow</li><li>Automated handoffs and data entry</li><li>Exception handling and clear logs</li></ul>
-        <p class="service-price"><strong>S$5–20k</strong><span>per project</span></p>
+        <div role="cell"><h3 id="service-3">Business workflow automation</h3><p class="service-description">Connect your systems and reduce repetitive work between people, spreadsheets and applications.</p></div>
+        <div class="cell" role="cell"><ul><li>Mapping of the manual workflow</li><li>Automated handoffs and data entry</li><li>Exception handling and clear logs</li></ul></div>
+        <p class="service-price" role="cell"><strong>S$5–20k</strong><span>per project</span></p>
       </article>
-      <article class="service" aria-labelledby="service-4">
+      <article class="service" role="row" aria-labelledby="service-4">
         <span class="service-number" aria-hidden="true">04</span>
-        <div><h3 id="service-4">Enterprise AI integration</h3><p class="service-description">Integrate AI into a defined business workflow with controls over data and outputs.</p></div>
-        <ul><li>Use-case and data-access review</li><li>Integration with your existing tools</li><li>Output evaluation and human review</li></ul>
-        <p class="service-price"><strong>S$10–40k</strong><span>per project</span></p>
+        <div role="cell"><h3 id="service-4">Enterprise AI integration</h3><p class="service-description">Integrate AI into a defined business workflow with controls over data and outputs.</p></div>
+        <div class="cell" role="cell"><ul><li>Use-case and data-access review</li><li>Integration with your existing tools</li><li>Output evaluation and human review</li></ul></div>
+        <p class="service-price" role="cell"><strong>S$10–40k</strong><span>per project</span></p>
       </article>
-      <article class="service" aria-labelledby="service-5">
+      <article class="service" role="row" aria-labelledby="service-5">
         <span class="service-number" aria-hidden="true">05</span>
-        <div><h3 id="service-5">Fractional CTO / technical advisory</h3><p class="service-description">Get ongoing technical guidance when you need experienced input on software decisions.</p></div>
-        <ul><li>Architecture and roadmap review</li><li>Build-or-buy and vendor assessment</li><li>Technical priorities and risk review</li></ul>
-        <p class="service-price"><strong>S$3–8k/month</strong><span>monthly engagement</span></p>
+        <div role="cell"><h3 id="service-5">Fractional CTO / technical advisory</h3><p class="service-description">Get ongoing technical guidance when you need experienced input on software decisions.</p></div>
+        <div class="cell" role="cell"><ul><li>Architecture and roadmap review</li><li>Build-or-buy and vendor assessment</li><li>Technical priorities and risk review</li></ul></div>
+        <p class="service-price" role="cell"><strong>S$3–8k/month</strong><span>monthly engagement</span></p>
       </article>
-      <article class="service" aria-labelledby="service-6">
+      <article class="service" role="row" aria-labelledby="service-6">
         <span class="service-number" aria-hidden="true">06</span>
-        <div><h3 id="service-6">Software maintenance</h3><p class="service-description">Keep existing software supported as dependencies, requirements and everyday issues change.</p></div>
-        <ul><li>Bug investigation and fixes</li><li>Security and dependency updates</li><li>Agreed support and maintenance scope</li></ul>
-        <p class="service-price"><strong>S$500–3k/month</strong><span>monthly engagement</span></p>
+        <div role="cell"><h3 id="service-6">Software maintenance</h3><p class="service-description">Keep existing software supported as dependencies, requirements and everyday issues change.</p></div>
+        <div class="cell" role="cell"><ul><li>Bug investigation and fixes</li><li>Security and dependency updates</li><li>Agreed support and maintenance scope</li></ul></div>
+        <p class="service-price" role="cell"><strong>S$500–3k/month</strong><span>monthly engagement</span></p>
       </article>
+      </div>
       <div class="not-offered"><h3>What we don’t do</h3><p>We don’t build generic brochure websites or generic mobile apps as standalone projects. If that is what you need, we’ll say so plainly.</p></div>
     </section>
     <section class="process wrap" id="how-it-works" aria-labelledby="process-title">
@@ -264,11 +269,11 @@
         <p class="form-note"><strong>Email is the direct route for now.</strong> This form validates your details and shows a confirmation. It does not send an email or submit your details to a server.</p>
         <form id="project-form" novalidate>
           <div class="fields">
-            <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required maxlength="120" aria-describedby="name-error"><p class="field-error" id="name-error"></p></div>
-            <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="email-error"><p class="field-error" id="email-error"></p></div>
-            <div class="field full"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" required maxlength="160" aria-describedby="company-error"><p class="field-error" id="company-error"></p></div>
-            <div class="field full"><label for="service">What do you need?</label><select id="service" name="service" required aria-describedby="service-error"><option value="">Choose a service</option><option>Legacy application modernisation</option><option>Custom CRM and internal tools</option><option>Business workflow automation</option><option>Enterprise AI integration</option><option>Fractional CTO / technical advisory</option><option>Software maintenance</option><option>Not sure yet</option></select><p class="field-error" id="service-error"></p></div>
-            <div class="field full"><label for="message">Message</label><textarea id="message" name="message" required maxlength="5000" aria-describedby="message-error"></textarea><p class="field-error" id="message-error"></p></div>
+            <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required maxlength="120" aria-describedby="name-error"><p class="field-error" id="name-error" role="alert"></p></div>
+            <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="email-error"><p class="field-error" id="email-error" role="alert"></p></div>
+            <div class="field full"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" required maxlength="160" aria-describedby="company-error"><p class="field-error" id="company-error" role="alert"></p></div>
+            <div class="field full"><label for="service">What do you need?</label><select id="service" name="service" required aria-describedby="service-error"><option value="">Choose a service</option><option>Legacy application modernisation</option><option>Custom CRM and internal tools</option><option>Business workflow automation</option><option>Enterprise AI integration</option><option>Fractional CTO / technical advisory</option><option>Software maintenance</option><option>Not sure yet</option></select><p class="field-error" id="service-error" role="alert"></p></div>
+            <div class="field full"><label for="message">Message</label><textarea id="message" name="message" required maxlength="5000" aria-describedby="message-error"></textarea><p class="field-error" id="message-error" role="alert"></p></div>
           </div>
           <div class="form-bottom"><p class="required-note">All fields are required.</p><button class="button" type="submit">Review project summary <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></button></div>
         </form>
