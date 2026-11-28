@@ -86,8 +86,6 @@
     .contact-intro{font-size:17px;line-height:1.8;color:var(--muted);max-width:330px}
     .contact-details{margin-top:28px}
     .email-link{display:inline-block;min-height:44px;font-size:20px;letter-spacing:-.025em}
-    .placeholder-note{font-size:12px;color:var(--muted);line-height:1.6}
-    .location{font-size:14px;color:var(--muted);margin-top:22px}
     .form-note{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:27px}
     .form-note strong{font-weight:600;color:var(--ink)}
     .fields{display:grid;grid-template-columns:1fr 1fr;gap:23px 24px}
@@ -150,7 +148,7 @@
       .step p{grid-column:2;margin-top:10px}
       .process{padding-top:76px;padding-bottom:56px}
       .contact{grid-template-columns:1fr;gap:40px;padding:72px 0}
-      .contact-intro{max-width:500px}.contact-details{margin-top:22px}.location{margin-top:12px}
+      .contact-intro{max-width:500px}.contact-details{margin-top:22px}
       .footer-top{align-items:flex-start;flex-direction:column;gap:10px}.footer-nav{gap:28px}
     }
     @media(max-width:640px){
@@ -241,7 +239,7 @@
       <p class="eyebrow">Software consultancy — Singapore</p>
       <h1 id="hero-title">We <span class="hero-accent">modernise<svg class="hero-mark" viewBox="0 0 560 40" aria-hidden="true" focusable="false"><path d="M5 29C80 22 240 16 400 13C470 11.6 520 10 551 7C558 6.3 561 11.5 556 13.5C520 19.5 470 23 400 26C250 30 90 35 11 39.5C2 40.2 -1 30.5 5 29Z"/></svg></span> the software your business runs on.</h1>
       <div class="hero-bottom">
-        <p class="hero-copy">We specialise in modernising legacy systems, building internal tools and automating workflows. We don’t build generic websites.</p>
+        <p class="hero-copy">We specialise in modernising legacy systems, building internal tools and automating workflows.</p>
         <div class="hero-actions">
           <a class="button" href="#contact">Start a project <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></a>
           <a class="text-link" href="#services">See services <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M4 10l6 6 6-6"/></svg></a>
@@ -250,43 +248,36 @@
     </section>
     <section class="services wrap" id="services" aria-labelledby="services-title">
       <div class="section-top">
-        <div><p class="eyebrow">What we do</p><h2 id="services-title">Six services. Nothing generic.</h2><p class="section-note">Not sure which one fits? Start with the intro call and we’ll point you to the right one.</p></div>
-        <p class="section-aside">Pricing follows a short scoping call.</p>
+        <div><h2 id="services-title">What we take on.</h2></div>
       </div>
       <div class="service-grid">
       <article class="service" aria-labelledby="service-1">
         <svg class="mark" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><path class="i" pathLength="1" d="M4 35.5h32v-6H4z"/><path class="i" pathLength="1" d="M4 27.5h32v-6H4z"/><path class="i" pathLength="1" d="M4 19.5h32v-6H4z"/><path class="s" pathLength="1" d="M50 36V6"/><path class="s" pathLength="1" d="M44 12l6-6 6 6"/></svg>
-        <span class="service-number" aria-hidden="true">01</span>
         <h3 id="service-1">Legacy application modernisation</h3>
         <p>Review of the current application · A scoped upgrade or migration plan · Testing and deployment handover</p>
       </article>
       <article class="service" aria-labelledby="service-2">
         <svg class="mark" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><path class="i" pathLength="1" d="M9.9 27.7L22.1 12.3"/><path class="i" pathLength="1" d="M26.3 11.9L41.7 24.1"/><path class="i" pathLength="1" d="M11 29.7L41 26.3"/><path class="s" pathLength="1" d="M45.8 23.6L56.2 10.4"/><path class="i" pathLength="1" d="M5 30a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path class="i" pathLength="1" d="M21 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path class="i" pathLength="1" d="M41 26a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path class="s" pathLength="1" d="M55 8a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg>
-        <span class="service-number" aria-hidden="true">02</span>
         <h3 id="service-2">Custom CRM and internal tools</h3>
         <p>Customer and operational records · Team workflows and access controls · Connections to existing systems</p>
       </article>
       <article class="service" aria-labelledby="service-3">
         <svg class="mark" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><path class="i" pathLength="1" d="M46.8 9.3A23 14 0 1 1 17.2 9.3"/><path class="s" pathLength="1" d="M13.9 16L17.2 9.3L9.8 8"/></svg>
-        <span class="service-number" aria-hidden="true">03</span>
         <h3 id="service-3">Business workflow automation</h3>
         <p>Mapping of the manual workflow · Automated handoffs and data entry · Exception handling and clear logs</p>
       </article>
       <article class="service" aria-labelledby="service-4">
         <svg class="mark" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><path class="i" pathLength="1" d="M6 6C24 6 26 20 42 20"/><path class="i" pathLength="1" d="M6 20h36"/><path class="i" pathLength="1" d="M6 34C24 34 26 20 42 20"/><path class="i" pathLength="1" d="M2 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path class="i" pathLength="1" d="M2 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path class="i" pathLength="1" d="M2 34a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path class="s" pathLength="1" d="M42 20h16"/><path class="s" pathLength="1" d="M52 14l6 6-6 6"/></svg>
-        <span class="service-number" aria-hidden="true">04</span>
         <h3 id="service-4">Enterprise AI integration</h3>
         <p>Use-case and data-access review · Integration with your existing tools · Output evaluation and human review</p>
       </article>
       <article class="service" aria-labelledby="service-5">
         <svg class="mark" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><path class="i" pathLength="1" d="M4 33C14 33 14 18 27 18"/><path class="s" pathLength="1" d="M27 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path class="i" pathLength="1" d="M33 18C46 18 46 9 57 9"/><path class="s" pathLength="1" d="M52 5l5 4-5 4"/></svg>
-        <span class="service-number" aria-hidden="true">05</span>
-        <h3 id="service-5">Fractional CTO / technical advisory</h3>
+        <h3 id="service-5">Technical advisory</h3>
         <p>Architecture and roadmap review · Build-or-buy and vendor assessment · Technical priorities and risk review</p>
       </article>
       <article class="service" aria-labelledby="service-6">
         <svg class="mark" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><path class="i" pathLength="1" d="M4 31h56"/><path class="i" pathLength="1" d="M12 31v-4"/><path class="i" pathLength="1" d="M22 31v-4"/><path class="i" pathLength="1" d="M42 31v-4"/><path class="i" pathLength="1" d="M52 31v-4"/><path class="s" pathLength="1" d="M25 17l5 5 9-13"/></svg>
-        <span class="service-number" aria-hidden="true">06</span>
         <h3 id="service-6">Software maintenance</h3>
         <p>Bug investigation and fixes · Security and dependency updates · Agreed support and maintenance scope</p>
       </article>
@@ -317,21 +308,20 @@
       <div>
         <p class="eyebrow">Let’s talk</p><h2 id="contact-title">Start a project</h2>
         <div class="intro-card"><p class="contact-intro">Tell us what you run today and what needs to change. Start with an intro call — there’s no obligation, and work only begins once you’ve agreed the proposal.</p>
-        <div class="contact-details"><a class="email-link" href="mailto:hello@startbuild.sg">hello@startbuild.sg</a><p class="placeholder-note">Placeholder email — Jia to confirm.</p><p class="location">Singapore</p></div></div>
+        <div class="contact-details"><a class="email-link" href="mailto:hello@startbuild.sg">hello@startbuild.sg</a></div></div>
       </div>
       <div>
-        <p class="form-note"><strong>Email is the direct route for now.</strong> This form validates your details and shows a confirmation. It does not send an email or submit your details to a server.</p>
         <form id="project-form" novalidate>
           <div class="fields">
             <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required maxlength="120" aria-describedby="name-error"><p class="field-error" id="name-error" role="alert"></p></div>
             <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="email-error"><p class="field-error" id="email-error" role="alert"></p></div>
             <div class="field full"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" required maxlength="160" aria-describedby="company-error"><p class="field-error" id="company-error" role="alert"></p></div>
-            <div class="field full"><label for="service">What do you need?</label><select id="service" name="service" required aria-describedby="service-error"><option value="">Choose a service</option><option>Legacy application modernisation</option><option>Custom CRM and internal tools</option><option>Business workflow automation</option><option>Enterprise AI integration</option><option>Fractional CTO / technical advisory</option><option>Software maintenance</option><option>Not sure yet</option></select><p class="field-error" id="service-error" role="alert"></p></div>
+            <div class="field full"><label for="service">What do you need?</label><select id="service" name="service" required aria-describedby="service-error"><option value="">Choose a service</option><option>Legacy application modernisation</option><option>Custom CRM and internal tools</option><option>Business workflow automation</option><option>Enterprise AI integration</option><option>Technical advisory</option><option>Software maintenance</option><option>Not sure yet</option></select><p class="field-error" id="service-error" role="alert"></p></div>
             <div class="field full"><label for="message">Message</label><textarea id="message" name="message" required maxlength="5000" aria-describedby="message-error"></textarea><p class="field-error" id="message-error" role="alert"></p></div>
           </div>
           <div class="form-bottom"><p class="required-note">All fields are required.</p><button class="button" type="submit">Review project summary <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></button></div>
         </form>
-        <div id="confirmation" class="confirmation" role="status" aria-live="polite" tabindex="-1" hidden><h3>Details checked. Nothing has been sent.</h3><p>Your project summary is ready. Open an email draft with your details, then review and send it from your email app.</p><a id="email-summary" class="text-link" href="mailto:hello@startbuild.sg">Email this project summary <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></a><p>Recipient: hello@startbuild.sg — placeholder, Jia to confirm.</p></div>
+        <div id="confirmation" class="confirmation" role="status" aria-live="polite" tabindex="-1" hidden><h3>Details checked. Nothing has been sent.</h3><p>Your project summary is ready. Open an email draft with your details, then review and send it from your email app.</p><a id="email-summary" class="text-link" href="mailto:hello@startbuild.sg">Email this project summary <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></a><p>Recipient: hello@startbuild.sg</p></div>
       </div>
     </section>
   </main>
