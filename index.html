@@ -100,8 +100,7 @@
     .field-error{display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--signal);margin-top:6px;font-weight:600;line-height:1.6}
     .field-error:empty{margin:0}
     .field-error:not(:empty)::before{content:"!";content:"!" / "";flex:none;width:15px;height:15px;margin-top:2px;border-radius:50%;background:var(--signal);color:var(--white);font-size:11px;font-weight:700;line-height:15px;text-align:center}
-    .form-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:26px}
-    .required-note{font-size:12px;color:var(--muted)}
+    .form-bottom{display:flex;align-items:center;justify-content:flex-end;gap:24px;margin-top:26px}
     .confirmation{margin-top:24px;background:var(--wash);border:1px solid var(--line);padding:24px}
     .confirmation:focus{outline:1px solid var(--ink);outline-offset:-1px}
     .confirmation h3{font-size:21px}
@@ -319,7 +318,7 @@
             <div class="field full"><label for="service">What do you need?</label><select id="service" name="service" required aria-describedby="service-error"><option value="">Choose a service</option><option>Legacy application modernisation</option><option>Custom CRM and internal tools</option><option>Business workflow automation</option><option>Enterprise AI integration</option><option>Technical advisory</option><option>Software maintenance</option><option>Not sure yet</option></select><p class="field-error" id="service-error" role="alert"></p></div>
             <div class="field full"><label for="message">Message</label><textarea id="message" name="message" required maxlength="5000" aria-describedby="message-error"></textarea><p class="field-error" id="message-error" role="alert"></p></div>
           </div>
-          <div class="form-bottom"><p class="required-note">All fields are required.</p><button class="button" type="submit">Review project summary <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></button></div>
+          <div class="form-bottom"><button class="button" type="submit">Review project summary <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></button></div>
         </form>
         <div id="confirmation" class="confirmation" role="status" aria-live="polite" tabindex="-1" hidden><h3>Details checked. Nothing has been sent.</h3><p>Your project summary is ready. Open an email draft with your details, then review and send it from your email app.</p><a id="email-summary" class="text-link" href="mailto:hello@startbuild.sg">Email this project summary <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></a><p>Recipient: hello@startbuild.sg</p></div>
       </div>
