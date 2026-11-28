@@ -85,6 +85,19 @@
     .intro-card{margin-top:28px;padding:28px 28px 22px;border:1px solid var(--line);border-radius:2px;box-shadow:var(--lift)}
     .contact-intro{font-size:17px;line-height:1.8;color:var(--muted);max-width:330px}
     .contact-details{margin-top:28px}
+    .founder{padding:88px 0 56px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:48px;align-items:start}
+    .founder-monogram{display:grid;place-items:center;width:150px;height:150px;border-radius:50%;border:1px solid var(--line);box-shadow:var(--lift);background:var(--wash);color:var(--ink);font-family:var(--serif);font-size:64px;line-height:1}
+    .founder h2{margin-top:13px}
+    .founder-bio{max-width:620px;margin-top:20px;font-size:17px;line-height:1.8;color:var(--muted)}
+    .built{border-top:1px solid var(--line);padding:32px 0 0}
+    .built-list{list-style:none;margin:22px 0 0;padding:0}
+    .built-list li{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:8px 32px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+    .built-list li:last-child{border-bottom:1px solid var(--line)}
+    .built-list a{font-size:14px;font-weight:600}
+    .built-list a:hover{color:var(--muted);text-decoration:underline}
+    .built-list p{font-size:14px;line-height:1.7;color:var(--muted)}
+    @media(max-width:800px){.founder{padding:72px 0 44px;gap:32px}.built-list li{grid-template-columns:1fr}}
+    @media(max-width:520px){.founder{grid-template-columns:1fr;gap:24px;padding:60px 0 40px}.founder-bio{font-size:16px}.built{padding-top:28px}}
     .email-link{display:inline-block;min-height:44px;font-size:20px;letter-spacing:-.025em}
     .form-note{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:27px}
     .form-note strong{font-weight:600;color:var(--ink)}
@@ -301,6 +314,19 @@
       </svg>
       </div>
       </div></div>
+    </section>
+    <section class="founder wrap" id="founder" aria-labelledby="founder-title">
+      <div class="founder-monogram" role="img" aria-label="Jay, founder of StartBuild">J</div>
+      <div>
+        <p class="eyebrow">Founder</p><h2 id="founder-title">Hi, I’m Jay.</h2>
+        <p class="founder-bio">I’m the founder of StartBuild, a software consultancy in Singapore. I build software products hands-on and ship them, and the six services above are the same work I do on my own products. When I take on a business, I work with it directly. <a href="#built">What I’ve built is just below.</a></p>
+      </div>
+    </section>
+    <section class="built wrap" id="built" aria-labelledby="built-title">
+      <p class="eyebrow" id="built-title">Things I’ve built</p>
+      <ul class="built-list">
+        <li><a href="https://jxboi.github.io/jcrm/">jCRM</a><p>A mobile-first app where you talk to your AI agent for work, with a CRM built in.</p></li>
+      </ul>
     </section>
     <section class="contact wrap" id="contact" aria-labelledby="contact-title">
       <div>
