@@ -73,7 +73,6 @@
     .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:1px;margin:0;padding:0;list-style:none;background:var(--line);border:1px solid var(--line);border-radius:2px}
     .service-grid>li{display:flex;background:var(--wash)}
     .service{flex:1;display:flex;flex-direction:column;gap:14px;padding:30px 30px 32px}
-    .service-count{display:none}
     .service-rail:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
     .mark{display:block;width:80px;height:50px;margin-bottom:6px;overflow:visible;fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
     .mark path{stroke-dasharray:1.02 3;stroke-dashoffset:0;transition:stroke-dashoffset .6s cubic-bezier(.3,.6,.3,1)}
@@ -190,7 +189,6 @@
       .service-rail:focus-visible{outline-offset:-2px}
       .service-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:85vw;grid-auto-rows:auto;width:max-content}
       .service-grid>li{scroll-snap-align:start}
-      .has-count .service-count{display:block;margin-top:14px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
     }
     @media(max-width:520px){
       .wrap{width:calc(100% - 40px)}
@@ -337,7 +335,6 @@
       </article></li>
       </ul>
       </div>
-      <p class="service-count" id="service-count" aria-live="polite">1 / 6</p>
     </section>
     <section class="process wrap" id="how-it-works" aria-labelledby="process-title">
       <div class="process-track"><div class="process-stage">
@@ -460,34 +457,17 @@
       }
 
       // The phone services row scrolls and snaps with CSS alone. Script only
-      // keeps the "1 / 6" count in step, and drops the row's tab stop and
-      // description on wider screens where the tiles sit in a grid.
+      // drops the row's tab stop on wider screens where the tiles sit in a grid.
       const rail = document.querySelector('.service-rail');
-      const railCount = document.querySelector('.service-count');
-      if (rail && railCount) {
-        const tiles = rail.querySelectorAll('.service-grid > li');
+      if (rail) {
         const phone = window.matchMedia('(max-width: 640px)');
-        let frame = 0;
-        const updateCount = () => {
-          frame = 0;
-          const step = tiles.length > 1 ? tiles[1].offsetLeft - tiles[0].offsetLeft : 1;
-          const end = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2;
-          const n = end ? tiles.length : Math.min(tiles.length, Math.round(rail.scrollLeft / step) + 1);
-          const text = n + ' / ' + tiles.length;
-          if (railCount.textContent !== text) railCount.textContent = text;
-        };
         const syncRail = () => {
-          rail.closest('.services').classList.toggle('has-count', phone.matches);
           if (phone.matches) {
             rail.setAttribute('tabindex', '0');
-            rail.setAttribute('aria-describedby', 'service-count');
-            updateCount();
           } else {
             rail.removeAttribute('tabindex');
-            rail.removeAttribute('aria-describedby');
           }
         };
-        rail.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(updateCount); }, { passive: true });
         phone.addEventListener('change', syncRail);
         syncRail();
       }
