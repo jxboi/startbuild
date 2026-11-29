@@ -49,11 +49,19 @@
     .menu-toggle:hover{background:var(--wash);border-color:var(--ink)}
     .menu-lines{width:16px;display:grid;gap:5px}
     .menu-lines::before,.menu-lines::after{content:"";display:block;height:1px;background:currentColor}
-    .hero{padding:76px 0 84px;background:var(--cream);box-shadow:0 0 0 100vmax var(--cream);clip-path:inset(0 -100vmax)}
-    .hero h1{margin-top:26px;text-wrap:balance}
+    .hero{padding:76px 0 84px;background:var(--cream);box-shadow:0 0 0 100vmax var(--cream);clip-path:inset(0 -100vmax);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:64px;align-items:center}
+    .hero h1{margin-top:26px;text-wrap:balance;font-size:clamp(44px,5vw,72px)}
+    .hero-art{display:block;justify-self:end;width:100%;max-width:470px;height:auto;overflow:visible}
+    .hero-art .fill{fill:var(--signal)}
+    .hero-art .ink{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+    .hero-art .dot{fill:var(--ink)}
+    .hero-draw .hero-art .ink{stroke-dasharray:1 1;animation:hero-draw 1s cubic-bezier(.3,.6,.3,1) both}
+    .hero-draw .hero-art .fill,.hero-draw .hero-art .dot{animation:hero-fade .5s ease-out .5s both}
+    @keyframes hero-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+    @keyframes hero-fade{from{opacity:0}}
     .hero-accent{position:relative;display:inline-block}
     .hero-mark{position:absolute;left:-.03em;top:calc(100% - .2em);width:calc(100% + .07em);height:auto;fill:var(--signal);overflow:visible;pointer-events:none;clip-path:inset(-20% -2%)}
-    .hero-bottom{margin-top:38px;display:flex;align-items:flex-end;justify-content:space-between;gap:56px}
+    .hero-bottom{margin-top:38px;display:flex;flex-direction:column;align-items:flex-start;gap:30px}
     .hero-copy{max-width:610px;font-size:18px;line-height:1.7;color:var(--muted)}
     .hero-actions{display:flex;align-items:center;gap:28px;flex:none;padding-bottom:5px}
     .services{border-top:1px solid var(--line);padding-top:44px;padding-bottom:84px}
@@ -61,9 +69,12 @@
     .section-top h2{margin-top:13px}
     .section-aside{max-width:224px;color:var(--muted);font-size:13px;padding-top:37px}
     .section-note{max-width:560px;margin-top:14px;color:var(--muted);font-size:13px}
-    .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-    .service{display:flex;flex-direction:column;gap:14px;padding:30px 30px 32px;border:1px solid var(--line);border-radius:2px;box-shadow:var(--lift)}
-    .mark{display:block;width:64px;height:40px;margin-bottom:6px;overflow:visible;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:1px;margin:0;padding:0;list-style:none;background:var(--line);border:1px solid var(--line);border-radius:2px}
+    .service-grid>li{display:flex;background:var(--wash)}
+    .service{flex:1;display:flex;flex-direction:column;gap:14px;padding:30px 30px 32px}
+    .service-count{display:none}
+    .service-rail:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+    .mark{display:block;width:80px;height:50px;margin-bottom:6px;overflow:visible;fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
     .mark path{stroke-dasharray:1.02 3;stroke-dashoffset:0;transition:stroke-dashoffset .6s cubic-bezier(.3,.6,.3,1)}
     .mark .i{stroke:var(--ink)}
     .mark .s{stroke:var(--signal)}
@@ -135,8 +146,8 @@
     @media(max-width:1050px){
       .wrap{width:calc(100% - 64px)}
       .header-nav{gap:23px}.header-nav .button{margin-left:0}
-      .hero-bottom{align-items:flex-start;flex-direction:column;gap:25px}.hero{padding:64px 0 64px}
-      .service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+      .hero-bottom{align-items:flex-start;flex-direction:column;gap:25px}.hero{padding:64px 0 64px;gap:40px}
+      .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
       .service h3{font-size:22px}
       .steps{gap:24px}.step:not(:last-child)::after{right:-24px}.step h3{font-size:19px}.contact{gap:48px;grid-template-columns:1fr 1.6fr}
       .contact-intro{font-size:16px}.email-link{font-size:19px}.footer-nav{gap:20px}
@@ -163,8 +174,16 @@
       .contact-intro{max-width:500px}.contact-details{margin-top:22px}
       .footer-top{align-items:flex-start;flex-direction:column;gap:10px}.footer-nav{gap:28px}
     }
+    @media(min-width:641px) and (max-width:800px){.hero{gap:32px}.hero h1{font-size:42px}.hero-copy{font-size:16px}}
     @media(max-width:640px){
-      .service-grid{grid-template-columns:1fr;gap:16px}
+      .hero{grid-template-columns:minmax(0,1fr);gap:36px}.hero-art{justify-self:start;max-width:320px}
+      .services{--gutter:32px}
+      .service-rail{margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+      .service-rail::-webkit-scrollbar{display:none}
+      .service-rail:focus-visible{outline-offset:-2px}
+      .service-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:85vw;grid-auto-rows:auto;width:max-content}
+      .service-grid>li{scroll-snap-align:start}
+      .has-count .service-count{display:block;margin-top:14px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
     }
     @media(max-width:520px){
       .wrap{width:calc(100% - 40px)}
@@ -173,7 +192,8 @@
       .hero-bottom{margin-top:25px;gap:26px}.hero-copy{font-size:16px;line-height:1.8}
       .hero-actions{gap:25px;flex-wrap:wrap;padding:0}.hero-actions .button{padding-inline:16px;gap:18px}
       .hero-actions .text-link{font-size:13px;gap:10px}
-      .services{padding-top:32px;padding-bottom:52px}.section-top{flex-direction:column;gap:14px;margin-bottom:30px}
+      .hero{gap:30px}.hero-art{max-width:260px}
+      .services{--gutter:20px;padding-top:32px;padding-bottom:52px}.section-top{flex-direction:column;gap:14px;margin-bottom:30px}
       .section-top h2{margin-top:12px}.section-aside{padding:0;max-width:none;font-size:12px}.section-note{font-size:12px}
       .service{gap:12px;padding:24px 22px 26px}
       .service h3{font-size:23px}
@@ -223,7 +243,7 @@
     .story .process.reveal.is-pending{opacity:1;transform:none}
     .reveal{transition:opacity .7s ease-out,transform .7s ease-out}
     .reveal.is-pending{opacity:0;transform:translateY(8px);transition:none}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.reveal.is-pending{opacity:1;transform:none}.mark.is-pending path{stroke-dashoffset:0;visibility:visible}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.reveal.is-pending{opacity:1;transform:none}.mark.is-pending path{stroke-dashoffset:0;visibility:visible}.hero-art *{animation:none!important}}
   </style>
   <script>
     (() => {
@@ -231,6 +251,7 @@
       const set = () => document.documentElement.classList.toggle('story', q.matches);
       set();
       q.addEventListener('change', set);
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('hero-draw');
     })();
   </script>
 </head>
@@ -247,6 +268,7 @@
   </header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-text">
       <p class="eyebrow">Software consultancy — Singapore</p>
       <h1 id="hero-title">We <span class="hero-accent">modernise<svg class="hero-mark" viewBox="0 0 560 40" aria-hidden="true" focusable="false"><path d="M5 29C80 22 240 16 400 13C470 11.6 520 10 551 7C558 6.3 561 11.5 556 13.5C520 19.5 470 23 400 26C250 30 90 35 11 39.5C2 40.2 -1 30.5 5 29Z"/></svg></span> the software your business runs on.</h1>
       <div class="hero-bottom">
@@ -256,43 +278,60 @@
           <a class="text-link" href="#services">See services <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M4 10l6 6 6-6"/></svg></a>
         </div>
       </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 480 340" aria-hidden="true" focusable="false">
+        <path class="fill" d="M58 318C54 266 74 226 116 206C104 190 99 166 106 140C114 108 144 90 174 96C196 101 207 118 204 138C211 146 220 152 214 159C210 163 203 162 204 167C207 178 200 189 186 191C185 201 191 211 205 220C232 238 242 278 238 318Z"/>
+        <path class="ink" pathLength="1" d="M54 318C52 262 76 224 118 206C104 188 100 164 108 138C116 108 146 92 176 98C198 103 208 120 205 139C212 147 221 153 215 160C211 164 204 163 205 168C208 180 200 190 186 192C186 203 194 213 208 222C236 240 244 280 240 318"/>
+        <path class="ink" pathLength="1" d="M146 140C134 136 128 152 138 160C144 165 150 160 148 154"/>
+        <path class="ink" pathLength="1" d="M120 300C150 286 182 262 200 236C208 222 212 210 204 202C198 197 190 202 192 210"/>
+        <path class="ink" pathLength="1" d="M432 318C436 264 418 224 376 208C390 192 394 168 388 142C380 110 352 94 324 100C302 105 292 122 296 140C288 148 280 154 286 160C290 164 297 163 296 168C293 180 300 190 314 192C315 203 308 213 294 222C266 240 256 280 260 318"/>
+        <path class="ink" pathLength="1" d="M352 142C364 138 370 154 360 162C354 166 348 161 350 155"/>
+        <path class="ink" pathLength="1" d="M380 300C350 288 320 264 304 238C296 224 292 212 300 204C306 199 314 204 312 212"/>
+        <path class="ink" pathLength="1" d="M337 64L339 42M301 77L289 63M373 77L386 63M285 104L270 101"/>
+        <path class="ink" pathLength="1" d="M24 320C140 316 300 323 456 318"/>
+        <circle class="dot" cx="182" cy="128" r="3.4"/>
+        <circle class="dot" cx="318" cy="130" r="3.4"/>
+      </svg>
     </section>
     <section class="services wrap" id="services" aria-labelledby="services-title">
       <div class="section-top">
         <div><h2 id="services-title">What we take on.</h2></div>
       </div>
-      <div class="service-grid">
-      <article class="service" aria-labelledby="service-1">
+      <div class="service-rail" role="region" aria-label="Services" tabindex="0">
+      <ul class="service-grid" role="list">
+      <li><article class="service" aria-labelledby="service-1">
         <svg class="mark" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><path class="i" pathLength="1" d="M4 35.5h32v-6H4z"/><path class="i" pathLength="1" d="M4 27.5h32v-6H4z"/><path class="i" pathLength="1" d="M4 19.5h32v-6H4z"/><path class="s" pathLength="1" d="M50 36V6"/><path class="s" pathLength="1" d="M44 12l6-6 6 6"/></svg>
         <h3 id="service-1">Legacy application modernisation</h3>
         <p>Review of the current application · A scoped upgrade or migration plan · Testing and deployment handover</p>
-      </article>
-      <article class="service" aria-labelledby="service-2">
+      </article></li>
+      <li><article class="service" aria-labelledby="service-2">
         <svg class="mark" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><path class="i" pathLength="1" d="M9.9 27.7L22.1 12.3"/><path class="i" pathLength="1" d="M26.3 11.9L41.7 24.1"/><path class="i" pathLength="1" d="M11 29.7L41 26.3"/><path class="s" pathLength="1" d="M45.8 23.6L56.2 10.4"/><path class="i" pathLength="1" d="M5 30a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path class="i" pathLength="1" d="M21 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path class="i" pathLength="1" d="M41 26a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path class="s" pathLength="1" d="M55 8a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg>
         <h3 id="service-2">Custom CRM and internal tools</h3>
         <p>Customer and operational records · Team workflows and access controls · Connections to existing systems</p>
-      </article>
-      <article class="service" aria-labelledby="service-3">
+      </article></li>
+      <li><article class="service" aria-labelledby="service-3">
         <svg class="mark" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><path class="i" pathLength="1" d="M46.8 9.3A23 14 0 1 1 17.2 9.3"/><path class="s" pathLength="1" d="M13.9 16L17.2 9.3L9.8 8"/></svg>
         <h3 id="service-3">Business workflow automation</h3>
         <p>Mapping of the manual workflow · Automated handoffs and data entry · Exception handling and clear logs</p>
-      </article>
-      <article class="service" aria-labelledby="service-4">
+      </article></li>
+      <li><article class="service" aria-labelledby="service-4">
         <svg class="mark" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><path class="i" pathLength="1" d="M6 6C24 6 26 20 42 20"/><path class="i" pathLength="1" d="M6 20h36"/><path class="i" pathLength="1" d="M6 34C24 34 26 20 42 20"/><path class="i" pathLength="1" d="M2 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path class="i" pathLength="1" d="M2 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path class="i" pathLength="1" d="M2 34a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path class="s" pathLength="1" d="M42 20h16"/><path class="s" pathLength="1" d="M52 14l6 6-6 6"/></svg>
         <h3 id="service-4">Enterprise AI integration</h3>
         <p>Use-case and data-access review · Integration with your existing tools · Output evaluation and human review</p>
-      </article>
-      <article class="service" aria-labelledby="service-5">
+      </article></li>
+      <li><article class="service" aria-labelledby="service-5">
         <svg class="mark" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><path class="i" pathLength="1" d="M4 33C14 33 14 18 27 18"/><path class="s" pathLength="1" d="M27 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path class="i" pathLength="1" d="M33 18C46 18 46 9 57 9"/><path class="s" pathLength="1" d="M52 5l5 4-5 4"/></svg>
         <h3 id="service-5">Technical advisory</h3>
         <p>Architecture and roadmap review · Build-or-buy and vendor assessment · Technical priorities and risk review</p>
-      </article>
-      <article class="service" aria-labelledby="service-6">
+      </article></li>
+      <li><article class="service" aria-labelledby="service-6">
         <svg class="mark" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" focusable="false"><path class="i" pathLength="1" d="M4 31h56"/><path class="i" pathLength="1" d="M12 31v-4"/><path class="i" pathLength="1" d="M22 31v-4"/><path class="i" pathLength="1" d="M42 31v-4"/><path class="i" pathLength="1" d="M52 31v-4"/><path class="s" pathLength="1" d="M25 17l5 5 9-13"/></svg>
         <h3 id="service-6">Software maintenance</h3>
         <p>Bug investigation and fixes · Security and dependency updates · Agreed support and maintenance scope</p>
-      </article>
+      </article></li>
+      </ul>
       </div>
+      <p class="service-count" id="service-count" aria-live="polite">1 / 6</p>
     </section>
     <section class="process wrap" id="how-it-works" aria-labelledby="process-title">
       <div class="process-track"><div class="process-stage">
@@ -409,6 +448,39 @@
           });
         }, { rootMargin: '0px 0px -12% 0px' });
         document.querySelectorAll('.service').forEach(card => drawObserver.observe(card));
+      }
+
+      // The phone services row scrolls and snaps with CSS alone. Script only
+      // keeps the "1 / 6" count in step, and drops the row's tab stop and
+      // description on wider screens where the tiles sit in a grid.
+      const rail = document.querySelector('.service-rail');
+      const railCount = document.querySelector('.service-count');
+      if (rail && railCount) {
+        const tiles = rail.querySelectorAll('.service-grid > li');
+        const phone = window.matchMedia('(max-width: 640px)');
+        let frame = 0;
+        const updateCount = () => {
+          frame = 0;
+          const step = tiles.length > 1 ? tiles[1].offsetLeft - tiles[0].offsetLeft : 1;
+          const end = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2;
+          const n = end ? tiles.length : Math.min(tiles.length, Math.round(rail.scrollLeft / step) + 1);
+          const text = n + ' / ' + tiles.length;
+          if (railCount.textContent !== text) railCount.textContent = text;
+        };
+        const syncRail = () => {
+          rail.closest('.services').classList.toggle('has-count', phone.matches);
+          if (phone.matches) {
+            rail.setAttribute('tabindex', '0');
+            rail.setAttribute('aria-describedby', 'service-count');
+            updateCount();
+          } else {
+            rail.removeAttribute('tabindex');
+            rail.removeAttribute('aria-describedby');
+          }
+        };
+        rail.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(updateCount); }, { passive: true });
+        phone.addEventListener('change', syncRail);
+        syncRail();
       }
 
       // Content stays visible unless the observer actually runs: sections are
