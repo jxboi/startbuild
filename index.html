@@ -35,6 +35,7 @@
     .text-link:hover,.email-link:hover{color:var(--muted);text-decoration:underline;text-decoration-thickness:2px}
     .skip{position:fixed;top:10px;left:16px;z-index:20;padding:10px 16px;background:var(--paper);transform:translateY(-180%)}
     .skip:focus{transform:translateY(0)}
+    .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
     .site-header{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:var(--grain) fixed,var(--paper)}
     main{overflow-x:clip}
     .hero,.process{position:relative}
@@ -355,8 +356,9 @@
       </div>
       </div></div>
     </section>
-    <section class="founder wrap" id="founder">
+    <section class="founder wrap" id="founder" aria-labelledby="founder-title">
       <div>
+        <h2 class="sr-only" id="founder-title">Founder</h2>
         <p class="eyebrow">Founder</p>
         <p class="founder-bio">I’m the founder of StartBuild, a software consultancy in Singapore. I build software products hands-on and ship them, and the services above are the same work I do on my own products. When I take on a business, I work with it directly. <a href="#built">What I’ve built is just below.</a>
           <svg class="founder-signoff" viewBox="0 0 66 28" aria-hidden="true" focusable="false">
@@ -371,8 +373,9 @@
         <li><a href="https://jxboi.github.io/jcrm/">jCRM</a><p>A mobile-first app where you talk to your AI agent for work, with a CRM built in.</p></li>
       </ul>
     </section>
-    <section class="contact wrap" id="contact">
+    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
       <div>
+        <h2 class="sr-only" id="contact-title">Contact</h2>
         <p class="eyebrow">Let’s talk</p>
         <div class="intro-card"><p class="contact-intro">Tell us what you run today and what needs to change. Start with an intro call — there’s no obligation, and work only begins once you’ve agreed the proposal.</p>
         <div class="contact-details"><a class="email-link" href="mailto:hello@startbuild.sg">hello@startbuild.sg</a></div></div>
@@ -386,7 +389,7 @@
             <div class="field full"><label for="service">What do you need?</label><select id="service" name="service" required aria-describedby="service-error"><option value="">Choose a service</option><option>Legacy application modernisation</option><option>Custom CRM and internal tools</option><option>Business workflow automation</option><option>Enterprise AI integration</option><option>Technical advisory</option><option>Software maintenance</option><option>Not sure yet</option></select><p class="field-error" id="service-error" role="alert"></p></div>
             <div class="field full"><label for="message">Message</label><textarea id="message" name="message" required maxlength="5000" aria-describedby="message-error"></textarea><p class="field-error" id="message-error" role="alert"></p></div>
           </div>
-          <div class="form-bottom"><button class="button" type="submit">Send <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></button></div>
+          <div class="form-bottom"><button class="button" type="submit">Draft email <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></button></div>
         </form>
         <div id="confirmation" class="confirmation" role="status" aria-live="polite" tabindex="-1" hidden><h3>Details checked. Nothing has been sent.</h3><p>Your project summary is ready. Open an email draft with your details, then review and send it from your email app.</p><a id="email-summary" class="text-link" href="mailto:hello@startbuild.sg">Email this project summary <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></a><p>Recipient: hello@startbuild.sg</p></div>
       </div>
