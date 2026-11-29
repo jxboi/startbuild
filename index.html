@@ -126,10 +126,6 @@
     .field-error:not(:empty)::before{content:"!";content:"!" / "";flex:none;width:15px;height:15px;margin-top:2px;border-radius:50%;background:var(--signal);color:var(--white);font-size:11px;font-weight:700;line-height:15px;text-align:center}
     .form-bottom{display:flex;align-items:center;justify-content:flex-end;gap:24px;margin-top:26px}
     .confirmation{margin-top:24px;background:var(--wash);border:1px solid var(--line);padding:24px}
-    .confirmation:focus{outline:1px solid var(--ink);outline-offset:-1px}
-    .confirmation h3{font-size:21px}
-    .confirmation p{font-size:14px;color:var(--muted);margin-top:12px}
-    .confirmation .text-link{margin-top:12px}
     [hidden]{display:none!important}
     .site-footer{padding:34px 0 28px;background:var(--ink);color:var(--cream)}
     .site-footer a:focus-visible{outline-color:var(--cream)}
@@ -213,7 +209,7 @@
        only on desktop-size viewports without reduced motion. Everything below is
        scoped to it, so phones, reduced motion and no-JS keep the plain stack. */
     .story .process{--ease:cubic-bezier(.16,1,.3,1);--hair:#cfc8bb;--ghost:#6e6962;--dim:#6b665f;padding:0}
-    .story .process-track{--stage:calc(100vh - 88px);--gutter:176px;height:calc(var(--stage) + 200vh)}
+    .story .process-track{--stage:calc(100vh - 88px);--gutter:176px;height:calc(var(--stage) + 120vh)}
     .story .process-stage{position:sticky;top:88px;height:var(--stage);display:flex;flex-direction:column;justify-content:center}
     .story .process .section-top{margin-bottom:clamp(20px,4vh,40px)}
     .steps-frame{position:relative}
@@ -385,13 +381,12 @@
           <div class="fields">
             <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required maxlength="120" aria-describedby="name-error"><p class="field-error" id="name-error" role="alert"></p></div>
             <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="email-error"><p class="field-error" id="email-error" role="alert"></p></div>
-            <div class="field full"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" required maxlength="160" aria-describedby="company-error"><p class="field-error" id="company-error" role="alert"></p></div>
             <div class="field full"><label for="service">What do you need?</label><select id="service" name="service" required aria-describedby="service-error"><option value="">Choose a service</option><option>Legacy application modernisation</option><option>Custom CRM and internal tools</option><option>Business workflow automation</option><option>Enterprise AI integration</option><option>Technical advisory</option><option>Software maintenance</option><option>Not sure yet</option></select><p class="field-error" id="service-error" role="alert"></p></div>
             <div class="field full"><label for="message">Message</label><textarea id="message" name="message" required maxlength="5000" aria-describedby="message-error"></textarea><p class="field-error" id="message-error" role="alert"></p></div>
           </div>
           <div class="form-bottom"><button class="button" type="submit">Draft email <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></button></div>
         </form>
-        <div id="confirmation" class="confirmation" role="status" aria-live="polite" tabindex="-1" hidden><h3>Details checked. Nothing has been sent.</h3><p>Your project summary is ready. Open an email draft with your details, then review and send it from your email app.</p><a id="email-summary" class="text-link" href="mailto:hello@startbuild.sg">Email this project summary <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></a><p>Recipient: hello@startbuild.sg</p></div>
+        <div id="confirmation" class="confirmation" hidden><a id="email-summary" class="text-link" href="mailto:hello@startbuild.sg">Email this project summary <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></a></div>
       </div>
     </section>
   </main>
@@ -533,7 +528,7 @@
       function validate(field) {
         let message = '';
         if (!field.value.trim()) {
-          const messages = { name: 'Enter your name.', email: 'Enter your work email.', company: 'Enter your company.', service: 'Choose a service or “Not sure yet”.', message: 'Tell us what needs to change.' };
+          const messages = { name: 'Enter your name.', email: 'Enter your work email.', service: 'Choose a service or “Not sure yet”.', message: 'Tell us what needs to change.' };
           message = messages[field.name];
         } else if (field.type === 'email' && (field.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim()))) {
           message = 'Enter a valid email address, such as name@company.sg.';
@@ -557,12 +552,11 @@
         confirmation.hidden = true;
         if (invalid.length) { invalid[0].focus(); return; }
         const values = Object.fromEntries(fields.map(field => [field.name, field.value.trim()]));
-        const subject = 'StartBuild project enquiry — ' + values.company;
-        const body = 'Name: ' + values.name + '\nWork email: ' + values.email + '\nCompany: ' + values.company + '\nService: ' + values.service + '\n\n' + values.message;
+        const subject = 'StartBuild project enquiry — ' + values.name;
+        const body = 'Name: ' + values.name + '\nWork email: ' + values.email + '\nService: ' + values.service + '\n\n' + values.message;
         emailSummary.href = 'mailto:hello@startbuild.sg?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        window.location.href = emailSummary.href;
         confirmation.hidden = false;
-        confirmation.focus({ preventScroll: true });
-        confirmation.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       });
       form.hidden = false;
     })();
