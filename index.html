@@ -93,7 +93,7 @@
     .step h3{font-size:21px;line-height:1.3}
     .step p{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.8}
     .contact{padding:96px 0 104px;display:grid;grid-template-columns:1fr 1.45fr;gap:96px}
-    .intro-card{margin-top:28px;padding:28px 28px 22px;border:1px solid var(--line);border-radius:2px;box-shadow:var(--lift)}
+    .intro-card{margin-top:28px;padding:28px 28px 22px;border-radius:2px}
     .contact-intro{font-size:17px;line-height:1.8;color:var(--muted);max-width:330px}
     .contact-details{margin-top:28px}
     html:not(.js) .contact-form{display:none}
@@ -356,7 +356,7 @@
       <div>
         <h2 class="sr-only" id="founder-title">Founder</h2>
         <p class="eyebrow">Founder</p>
-        <p class="founder-bio">I’m the founder of StartBuild, a software consultancy in Singapore. I build software products hands-on and ship them, and the services above are the same work I do on my own products. When I take on a business, I work with it directly. <a href="#built">What I’ve built is just below.</a>
+        <p class="founder-bio">I’m the founder of StartBuild, a software consultancy in Singapore. I build software products hands-on and ship them, and the services above are the same work I do on my own products. When I take on a business, I work with it directly.
           <svg class="founder-signoff" viewBox="0 0 66 28" aria-hidden="true" focusable="false">
             <path d="M2 14l12-.5M20 5h15m-5 0v11c0 7-10 8-11 1M46 12c-4-4-10 0-9 5 1 6 7 5 9 1m0-7v10m6-10 4 9m7-9-7 14"/>
           </svg>
@@ -364,7 +364,7 @@
       </div>
     </section>
     <section class="built wrap" id="built" aria-labelledby="built-title">
-      <p class="eyebrow" id="built-title">Things I’ve built</p>
+      <p class="eyebrow" id="built-title">Solutions</p>
       <ul class="built-list">
         <li><a href="https://jxboi.github.io/jcrm/">jCRM</a><p>A mobile-first app where you talk to your AI agent for work, with a CRM built in.</p></li>
       </ul>
@@ -372,8 +372,8 @@
     <section class="contact wrap" id="contact" aria-labelledby="contact-title">
       <div>
         <h2 class="sr-only" id="contact-title">Contact</h2>
-        <p class="eyebrow">Let’s talk</p>
-        <div class="intro-card"><p class="contact-intro">Tell us what you run today and what needs to change. Start with an intro call — there’s no obligation, and work only begins once you’ve agreed the proposal.</p>
+        <p class="eyebrow">Contact us</p>
+        <div class="intro-card"><p class="contact-intro">Tell us what you run today and what needs to change.</p>
         <div class="contact-details"><a class="email-link" href="mailto:hello@startbuild.sg">hello@startbuild.sg</a></div></div>
       </div>
       <div class="contact-form">
@@ -384,7 +384,7 @@
             <div class="field full"><label for="service">What do you need?</label><select id="service" name="service" required aria-describedby="service-error"><option value="">Choose a service</option><option>Legacy application modernisation</option><option>Custom CRM and internal tools</option><option>Business workflow automation</option><option>Enterprise AI integration</option><option>Technical advisory</option><option>Software maintenance</option><option>Not sure yet</option></select><p class="field-error" id="service-error" role="alert"></p></div>
             <div class="field full"><label for="message">Message</label><textarea id="message" name="message" required maxlength="5000" aria-describedby="message-error"></textarea><p class="field-error" id="message-error" role="alert"></p></div>
           </div>
-          <div class="form-bottom"><button class="button" type="submit">Draft email <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></button></div>
+          <div class="form-bottom"><button class="button" type="submit">Email us <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></button></div>
         </form>
         <div id="confirmation" class="confirmation" hidden><a id="email-summary" class="text-link" href="mailto:hello@startbuild.sg">Email this project summary <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg></a></div>
       </div>
